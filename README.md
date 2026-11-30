@@ -22,13 +22,11 @@ hermes plugins install hermes-sentinel
   deployment or a build still works.
 - **Redacts and truncates.** Credential-shaped strings in tool output are
   replaced, and long output is cut to 4,000 characters and 100 lines before the
-  model reads it. The model sees a modified result, not the raw one.
+  model reads it.
 - **Guards new messages.** A message containing a credential-shaped string is
   refused before it reaches the model. Earlier history is left alone.
 - **Keeps a local log.** Blocked and completed calls are recorded in a local
   SQLite file under your Hermes home, with argument previews redacted.
-
-Pattern matching catches common key formats, not every possible secret.
 
 ## Commands
 
